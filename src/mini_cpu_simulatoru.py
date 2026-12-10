@@ -29,7 +29,7 @@ def komutlariAl():
   girilenKomutlar = []
   print("Komutları tek tek girin: LOAD (sayi), ADD (sayi), SUB (sayi), MUL (sayi), HALT")
   while 1:
-    metin = input(f"komut {len(girilenKomutlar)}: ").strip().upper()
+    metin = input(f"komut {len(girilenKomutlar)+1}: ").strip().upper()
     if not komutDogruMu(metin):
       print("gecersiz komut!")
       continue
