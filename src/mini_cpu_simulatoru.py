@@ -48,7 +48,7 @@ def makineDongusu(girilenKomutlar):
   # 1) FETCH
   while calismaDurumu and programSayaci < len(girilenKomutlar):
     komutYazmaci = girilenKomutlar[programSayaci]
-    print(f"(FETCH) komut {programSayaci} --> {komutYazmaci})
+    print(f"(FETCH) komut {programSayaci} --> {komutYazmaci}")
     
   # 2) DECODE
     komutuParcala = komutYazmaci.split()
