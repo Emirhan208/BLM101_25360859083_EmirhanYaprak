@@ -29,7 +29,7 @@ def komutlariAl():
   girilenKomutlar = []
   print("Komutları tek tek girin: LOAD (sayi), ADD (sayi), SUB (sayi), MUL (sayi), HALT")
   while 1:
-    metin = input(f"komut {len(girilenKomutlar)+1}: ").strip().upper()
+    metin = input(f"komut {len(girilenKomutlar) +1}: ").strip().upper()
     if not komutDogruMu(metin):
       print("gecersiz komut!")
       continue
@@ -44,17 +44,20 @@ def makineDongusu(girilenKomutlar):
   akumulator = 0
   calismaDurumu = True
 
-  print("\n\t\tSimülasyon Başlıyor")
+  print("\n\t\tSimülasyon Başlıyor\n")
   # 1) FETCH
   while calismaDurumu and programSayaci < len(girilenKomutlar):
     komutYazmaci = girilenKomutlar[programSayaci]
-    print(f"(FETCH) komut {programSayaci} --> {komutYazmaci}")
+    print(f"komut {programSayaci + 1} --> {komutYazmaci}")
     
   # 2) DECODE
-    komutuParcala = komutYazmaci.split()
+    komutuParcala = komutYazmaci.split(" ")
     islem = komutuParcala[0]
-    sayiDegeri = komutuParcala[1]
-    print(f"(DECODE)  İşlem: {islem}, sayı: {sayiDegeri}")
+    if islem == "HALT":
+      print(f"İşlem: {islem}")
+    else:
+      sayiDegeri = int(komutuParcala[1])  # str -> int dönüşümü
+      print(f"İşlem: {islem}  sayı: {sayiDegeri}")
 
   # 3) EXECUTE
     if islem == "LOAD":
@@ -67,12 +70,12 @@ def makineDongusu(girilenKomutlar):
       akumulator = akumulator * sayiDegeri
     elif islem == "HALT":
       calismaDurumu = False
-    print(f"(EXECUTE) Tamamlandı")
+    
 
     # Adım sonu durum raporu
     print(f"Program sayacı: {programSayaci} | Akümülatör: {akumulator}\n")
     programSayaci += 1
-  print(f"\n\t\tPROGRAM DURDU. Son akümülatör değeri: {akumulator}")
+  print(f"\n\tPROGRAM DURDU. Son akümülatör değeri: {akumulator}\n\n")
 
 def main():
     girilenKomutlar = komutlariAl()
@@ -80,8 +83,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-  
-    
-  
-  
