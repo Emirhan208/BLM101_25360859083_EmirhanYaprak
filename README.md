@@ -13,9 +13,7 @@ Bu proje, **tek yazmaçlı (akümülatör tabanlı)** basit bir işlemciyi Pytho
 - [Temel Kavramlar](#temel-kavramlar)
 - [Desteklenen Komutlar](#desteklenen-komutlar)
 - [Kurulum ve Çalıştırma](#kurulum-ve-çalıştırma)
-- [Örnek Çalıştırma](#örnek-çalıştırma)
 - [Kodun Çalışma Mantığı](#kodun-çalışma-mantığı)
-- [Hata Kontrolü](#hata-kontrolü)
 - [Proje Dosyaları](#proje-dosyaları)
 - [Sunum](#sunum)
 - [Kaynaklar](#kaynaklar)
@@ -72,39 +70,6 @@ python cpu_simulator.py
  
 > `cpu_simulator.py` yerine kendi dosya adınızı yazın.
  
-## Örnek Çalıştırma
- 
-Program önce komutları tek tek ister. Son komut olarak `HALT` girilmelidir; `HALT` girildiğinde komut alma biter ve simülasyon başlar.
- 
-```
-Komutları tek tek girin: LOAD (sayi), ADD (sayi), SUB (sayi), MUL (sayi), HALT
-komut 1: LOAD 10
-komut 2: ADD 5
-komut 3: SUB 3
-komut 4: HALT
- 
-		Simülasyon Başlıyor
- 
-komut 1 --> LOAD 10
-İşlem: LOAD  sayı: 10
-Program sayacı: 0 | Akümülatör: 10
- 
-komut 2 --> ADD 5
-İşlem: ADD  sayı: 5
-Program sayacı: 1 | Akümülatör: 15
- 
-komut 3 --> SUB 3
-İşlem: SUB  sayı: 3
-Program sayacı: 2 | Akümülatör: 12
- 
-komut 4 --> HALT
-İşlem: HALT
-Program sayacı: 3 | Akümülatör: 12
- 
- 
-	PROGRAM DURDU. Son akümülatör değeri: 12
-```
- 
 ## Kodun Çalışma Mantığı
  
 Program üç ana fonksiyondan oluşur:
@@ -123,15 +88,6 @@ Program üç ana fonksiyondan oluşur:
 4. **Durum raporu:** O adımın sonunda `Program sayacı: N | Akümülatör: M` şeklinde ekrana yazdırılır. Ardından PC bir artırılır.
  
 PC, simülatörde **0'dan** başlar ve komut sırasını gösterir. Döngü, `HALT` komutu işlendiğinde veya komut listesi bittiğinde sona erer.
- 
-## Hata Kontrolü
- 
-Geçersiz bir giriş yapıldığında program `gecersiz komut!` yazar ve aynı komutu yeniden ister. Aşağıdaki durumlar geçersiz sayılır:
- 
-- Boş giriş
-- Desteklenmeyen bir komut (ör. `DIV 4`)
-- `LOAD`, `ADD`, `SUB`, `MUL` komutlarında sayının eksik olması veya tam sayı olmaması (ör. `ADD` veya `ADD abc`)
-- `HALT` komutundan sonra sayı yazılması (ör. `HALT 5`)
  
 ## Proje Dosyaları
  
