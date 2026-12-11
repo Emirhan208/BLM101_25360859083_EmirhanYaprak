@@ -12,7 +12,6 @@ Bu proje, **tek yazmaçlı (akümülatör tabanlı)** basit bir işlemciyi Pytho
  
 - [Temel Kavramlar](#temel-kavramlar)
 - [Desteklenen Komutlar](#desteklenen-komutlar)
-- [Kurulum ve Çalıştırma](#kurulum-ve-çalıştırma)
 - [Kodun Çalışma Mantığı](#kodun-çalışma-mantığı)
 - [Proje Dosyaları](#proje-dosyaları)
 - [Sunum](#sunum)
@@ -54,21 +53,6 @@ CPU, her komut için aynı üç adımı tekrarlar:
 | `HALT` | Programı durdurur (sayı almaz). |
  
 `X`, tam sayı olmalıdır. Komutlar büyük/küçük harfe duyarlı değildir (`load 10` ve `LOAD 10` aynıdır).
- 
-## Kurulum ve Çalıştırma
- 
-**Gereksinimler:** Python 3.x (harici kütüphane gerekmez)
- 
-```bash
-# Depoyu klonlayın
-git clone https://github.com/<kullanici-adi>/<depo-adi>.git
-cd <depo-adi>
- 
-# Programı çalıştırın
-python cpu_simulator.py
-```
- 
-> `cpu_simulator.py` yerine kendi dosya adınızı yazın.
  
 ## Kodun Çalışma Mantığı
  
