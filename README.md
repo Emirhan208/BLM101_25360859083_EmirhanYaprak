@@ -76,12 +76,11 @@ PC, simülatörde **0'dan** başlar ve komut sırasını gösterir. Döngü, `HA
 ## Proje Dosyaları
  
 ```
-├── cpu_simulator.py        # Simülatör kodu
+├── mini_cpu_simulatoru.py  # Simülatör kodu
 ├── sunum.pdf               # Proje sunumu
 └── README.md               # Bu dosya
 ```
  
-> Kod dosyasının adını kendi deponuza göre güncelleyin.
  
 ## Sunum
  
